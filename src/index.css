@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-primary: #080808;
+    --bg-secondary: #101010;
+    --bg-card: #151515;
+    --accent-primary: #D97736;
+    --accent-secondary: #E7B66B;
+    --text-primary: #F5F5F5;
+    --text-secondary: #999999;
+    --border-subtle: rgba(255, 255, 255, 0.08);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  body {
+    background-color: #080808;
+    color: #F5F5F5;
+    overflow-x: hidden;
+  }
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080808;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(217, 119, 54, 0.55);
+}
+
+/* Glassmorphism & futuristic AI utilities */
+.glass-panel {
+  background: rgba(21, 21, 21, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-panel-hover {
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.glass-panel-hover:hover {
+  border-color: rgba(217, 119, 54, 0.35);
+  box-shadow: 0 0 32px -10px rgba(217, 119, 54, 0.28);
+}
+
+.glow-border {
+  position: relative;
+}
+
+.glow-border::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(217, 119, 54, 0.45), rgba(255, 255, 255, 0.05), rgba(231, 182, 107, 0.35));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Theme overrides */
+[data-theme="midnight"] body,
+[data-theme="midnight"] .theme-bg-root {
+  background-color: #0B0F19 !important;
+}
+
+[data-theme="midnight"] .glass-panel {
+  background: rgba(19, 26, 42, 0.78);
+  border-color: rgba(255, 255, 255, 0.09);
+}
+
+[data-theme="light"] body,
+[data-theme="light"] .theme-bg-root {
+  background-color: #F6F4F0 !important;
+  color: #18181B !important;
+}
+
+[data-theme="light"] .glass-panel {
+  background: rgba(255, 255, 255, 0.86);
+  border-color: rgba(24, 24, 27, 0.1);
+  box-shadow: 0 8px 30px -12px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .text-\[\#F5F5F5\] {
+  color: #18181B !important;
+}
+
+[data-theme="light"] .text-\[\#999999\] {
+  color: #52525B !important;
+}
+
+[data-theme="light"] .bg-\[\#080808\],
+[data-theme="light"] .bg-\[\#080808\]\/80 {
+  background-color: #F6F4F0 !important;
+}
+
+[data-theme="light"] .bg-\[\#101010\],
+[data-theme="light"] .bg-\[\#101010\]\/80,
+[data-theme="light"] .bg-\[\#101010\]\/85,
+[data-theme="light"] .bg-\[\#101010\]\/70,
+[data-theme="light"] .bg-\[\#101010\]\/90 {
+  background-color: #ECE9E2 !important;
+}
+
+[data-theme="light"] .bg-\[\#151515\],
+[data-theme="light"] .bg-\[\#151515\]\/80,
+[data-theme="light"] .bg-\[\#141414\]\/60 {
+  background-color: rgba(255, 255, 255, 0.88) !important;
+}
+
+[data-theme="light"] .border-white\/\[0\.08\],
+[data-theme="light"] .border-white\/\[0\.06\],
+[data-theme="light"] .border-white\/\[0\.1\],
+[data-theme="light"] .border-white\/\[0\.12\],
+[data-theme="light"] .border-white\/\[0\.14\] {
+  border-color: rgba(24, 24, 27, 0.12) !important;
+}
+
+[data-theme="light"] .bg-white\/\[0\.03\],
+[data-theme="light"] .bg-white\/\[0\.04\],
+[data-theme="light"] .bg-white\/\[0\.06\],
+[data-theme="light"] .bg-white\/\[0\.08\] {
+  background-color: rgba(24, 24, 27, 0.05) !important;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.03) 25%,
+    rgba(255, 255, 255, 0.08) 50%,
+    rgba(255, 255, 255, 0.03) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite linear;
+}
